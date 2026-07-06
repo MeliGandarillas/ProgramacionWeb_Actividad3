@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad 3</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/acordeon.css">
+</head>
+<body>
+    <h1>Acordeón reutilizable</h1>
+    <h2>Posibles dudas en tu registro</h2>
+    <div id="acordeonDudas"></div>
+    <h2 class="titulo">¿Qué debe llevar tu contraseña para ser segura?</h2>
+    <div id="acordeonPassword"></div>
+    <script src="js/acordeon.js"></script>
+    <script>
+    let contenedorDudas = "#acordeonDudas";
+    let posiblesDudas = [
+        { titulo: "¿Qué formato debe tener mi CURP?", contenido: "Debe tener exactamente 18 caracteres alfanuméricos: 4 letras, 6 números de tu fecha de nacimiento, 6 letras más y 2 caracteres finales. Ejemplo: GARM000514HOCNXL05." },
+        { titulo: "¿Por qué me pide ser mayor de edad?", contenido: "El registro está diseñado para estudiantes de 18 años o más. La edad se calcula automáticamente a partir de tu fecha de nacimiento." },
+        { titulo: "¿Cómo debo escribir mi teléfono?", contenido: "Debe contener exactamente 10 dígitos numéricos. Puedes escribirlo con o sin espacios y guiones, el sistema los elimina automáticamente." },
+        { titulo: "¿Qué pasa si mi nombre tiene acentos?", contenido: "No hay problema, el sistema acepta letras con acentos y la letra ñ, siempre que no incluyas números ni símbolos." }
+    ];
+    let opcionesDudas = { abiertoPorDefecto: 0 };
+    crearAcordeon(contenedorDudas, posiblesDudas, opcionesDudas);
+    
+    let contenedorPassword = "#acordeonPassword";
+    let requisitosPassword = [
+        { titulo: "Longitud mínima", contenido: "Tu contraseña debe tener al menos 8 caracteres. Ejemplo válido: <code>Melissa1!</code>" },
+        { titulo: "Mayúsculas y minúsculas", contenido: "Debe incluir al menos una letra mayúscula y una minúscula. Ejemplo: <code>MeliSSa</code>" },
+        { titulo: "Al menos un número", contenido: "Debe contener por lo menos un dígito del 0 al 9. Ejemplo: <code>Melissa1</code>" },
+        { titulo: "Carácter especial", contenido: "Debe incluir al menos un símbolo como <code>! @ # $ % &</code>. Ejemplo: <code>Melissa1!</code>" }
+    ];
+    let opcionesPassword = { multiple: true };
+    crearAcordeon(contenedorPassword, requisitosPassword, opcionesPassword);
+</script>
+</body>
+</html>
